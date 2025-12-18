@@ -1,0 +1,18 @@
+<div class="preview-page">
+  <h2>Template Preview</h2>
+
+  <div *ngIf="loading" class="loading">Loading preview…</div>
+
+  <div *ngIf="!loading">
+    <h3>{{ template.name }}</h3>
+    <div class="body" [innerHTML]="template.body"></div>
+    <hr>
+
+    <h4>Candidate Details</h4>
+    <p><strong>Name:</strong> {{ candidate.candidateName }}</p>
+    <p><strong>Joining Date:</strong> {{ candidate.joiningDate }}</p>
+    <p><strong>Skills:</strong> {{ candidate.skills.join(', ') }}</p>
+    <p><strong>Employment Type:</strong> {{ candidate.employmentType }}</p>
+    <p *ngIf="candidate.resumeUrl"><strong>Resume:</strong> <a [href]="candidate.resumeUrl" target="_blank">{{ candidate.resumeName }}</a></p>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+<div class="editor-page">
+ 
+  <!-- HEADER -->
+  <div class="editor-header">
+    <h2>Edit Template</h2>
+    <button type="button" class="preview-btn" (click)="previewTemplate()">
+      Preview
+    </button>
+  </div>
+ 
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">
+    Loading template...
+  </div>
+ 
+  <!-- CONTENT -->
+  <div *ngIf="!loading">
+ 
+    <h3>{{ template.name }}</h3>
+    <hr />
+ 
+    <!-- TEMPLATE BODY -->
+    <div class="field">
+      <label>Template Body</label>
+      <app-rich-text [(content)]="template.body"></app-rich-text>
+    </div>
+ 
+    <hr />
+ 
+    <h4>Candidate Details</h4>
+ 
+    <!-- FORM GRID -->
+    <div class="form-grid">
+ 
+      <div class="field">
+        <label>Candidate Name</label>
+        <input
+          type="text"
+          [(ngModel)]="form.candidateName"
+          name="candidateName" />
+      </div>
+ 
+      <div class="field">
+        <label>Joining Date</label>
+        <input
+          type="date"
+          [(ngModel)]="form.joiningDate"
+          name="joiningDate" />
+      </div>
+ 
+      <div class="field">
+        <label>Skills</label>
+ 
+        <div class="multi-select">
+          <div class="selected-skills">
+            <span class="chip" *ngFor="let skill of form.skills">
+              {{ skill }}
+              <button type="button" (click)="removeSkill(skill)">×</button>
+            </span>
+          </div>
+ 
+          <select (change)="addSkill($any($event.target).value)">
+            <option value="" disabled selected>Select skills</option>
+            <option *ngFor="let skill of skillsList" [value]="skill">
+              {{ skill }}
+            </option>
+          </select>
+        </div>
+      </div>
+ 
+      <div class="field">
+        <label>Employment Type</label>
+        <select [(ngModel)]="form.employmentType" name="employmentType">
+          <option value="" disabled selected>Select type</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+        </select>
+      </div>
+ 
+      <!-- RESUME UPLOAD -->
+      <!-- Resume Upload -->
+<div class="field">
+  <label>Resume</label>
+ 
+  <input type="file" (change)="onResumeUpload($event)" />
+ 
+  <!-- Progress bar -->
+  <div *ngIf="uploading" class="progress-wrapper">
+    <div class="progress-bar">
+      <div
+        class="progress-fill"
+        [style.width.%]="uploadProgress">
+      </div>
+    </div>
+    <span class="progress-text">{{ uploadProgress }}%</span>
+  </div>
+ 
+  <!-- Uploaded file -->
+  <div *ngIf="!uploading && form.resumeUrl">
+    Uploaded:
+    <a [href]="form.resumeUrl" target="_blank">
+      {{ selectedFile?.name }}
+    </a>
+  </div>
+</div>
+ 
+ 
+    </div> <!-- END form-grid -->
+ 
+    <hr />
+ 
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button
+        type="button"
+        (click)="saveTemplate()"
+        [disabled]="saving">
+        {{ saving ? 'Saving...' : 'Save Template' }}
+      </button>
+    </div>
+ 
+  </div> <!-- END !loading -->
+ 
+</div> <!-- END editor-page -->
+ 

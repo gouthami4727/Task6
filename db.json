@@ -1,0 +1,90 @@
+{
+  "templates": [
+    {
+      "id": "0ca5",
+      "name": "Nikitha",
+      "body": "<br>",
+      "schema": {
+        "fields": [
+          {
+            "key": "Company",
+            "label": "Brand",
+            "type": "text",
+            "required": true
+          }
+        ]
+      },
+      "attachments": [],
+      "formValues": {
+        "Company": "tech.at.core"
+      }
+    },
+    {
+      "id": "9443",
+      "name": "keerthana",
+      "body": "Hello World",
+      "schema": {
+        "fields": []
+      },
+      "formValues": {
+        "sh": "2025-12-02"
+      },
+      "attachments": []
+    },
+    {
+      "id": "8682",
+      "name": "Govind",
+      "body": "Harsha Hello World",
+      "schema": {
+        "fields": []
+      },
+      "attachments": [],
+      "formValues": {}
+    },
+    {
+      "id": "f2a9",
+      "name": "Ajay",
+      "body": "",
+      "schema": {
+        "fields": [
+          {
+            "key": "dfg",
+            "label": "ghj",
+            "type": "text",
+            "required": true
+          }
+        ]
+      },
+      "attachments": [
+        "https://storage.example.com/Task-6%20(Frontend).docx"
+      ],
+      "formValues": {
+        "dfg": "503001"
+      }
+    },
+    {
+      "id": "efed",
+      "name": "Gouthami oraganti",
+      "body": "ahhh",
+      "schema": {
+        "fields": []
+      },
+      "attachments": [
+        "https://storage.example.com/GouthamiResume3.pdf"
+      ],
+      "formValues": {
+        "candidateName": "Gouthami oraganti",
+        "joiningDate": "2025-10-13",
+        "skills": [
+          "Angular",
+          "Java",
+          "Html",
+          "Css"
+        ],
+        "employmentType": "Part-time",
+        "resumeUrl": "https://fake-gcs-bucket.storage/GouthamiResume3.pdf",
+        "resumeName": "GouthamiResume3.pdf"
+      }
+    }
+  ]
+}
